@@ -10,6 +10,8 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 function page(t, name) {
   const dom = new JSDOM(read(name), { url: 'http://localhost:3000/' + name.replace(/index.html$/, ''), runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
+  // The local December session must be upcoming in this rendering fixture.
+  w.Date.now = () => Date.parse('2026-12-01T12:00:00Z');
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   t.after(() => w.close());
   return w;

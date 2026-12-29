@@ -278,6 +278,19 @@
     }));
   }
 
+  async function labApi(path) {
+    var session = await getSession();
+    if (!session) throw createError('Please sign in.', 401);
+    var config = await getConfig();
+    var response = await fetch(config.supabaseUrl.replace(/\/+$/, '') + '/functions/v1/discernment-lab/admin' + path, {
+      headers: { apikey: config.supabaseAnonKey, Authorization: 'Bearer ' + session.access_token },
+      cache: 'no-store', credentials: 'omit'
+    });
+    var data = await response.json();
+    if (!response.ok) throw createError(data.error || 'Unable to load Lab analytics.', response.status);
+    return data;
+  }
+
   async function ensureAdmin(options) {
     var settings = options || {};
     var session = await getSession();
@@ -340,6 +353,7 @@
 
   global.SthirAdmin = {
     api: api,
+    labApi: labApi,
     ensureAdmin: ensureAdmin,
     escapeHtml: escapeHtml,
     formatDate: formatDate,

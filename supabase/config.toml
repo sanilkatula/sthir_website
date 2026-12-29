@@ -1,0 +1,19 @@
+[auth]
+site_url = "https://sthir.education"
+additional_redirect_urls = [
+  "https://sthir.education/discernment-lab/",
+  "https://www.sthir.education/discernment-lab/",
+  "http://localhost:3000",
+  "http://localhost:3000/discernment-lab/",
+  "http://127.0.0.1:3000/discernment-lab/"
+]
+
+# The function verifies private requests with Supabase Auth itself. Public
+# registration/login must also reach its validation and rate-limit handlers.
+[functions.discernment-lab]
+verify_jwt = false
+
+# Keep the existing public Groq endpoint name and JWT gateway behavior.
+[functions.groq-prompt]
+entrypoint = "./functions/groq-proxy/index.ts"
+verify_jwt = true
