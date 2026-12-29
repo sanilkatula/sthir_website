@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Discernment Lab — Sthir</title>
+  <meta name="description" content="An 8–10 minute decision-making exercise for school and college students. Explore evidence, revisit a choice and plan a small test.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://dsxzrbhyqhsmpbsyapxh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" href="../images/sthir-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/Noka-Medium.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../shared/site.css?v=compact-header-3">
+  <link rel="stylesheet" href="../shared/interior.css?v=simple-1">
+  <link rel="stylesheet" href="../shared/typography.css?v=punctuation-5">
+  <link rel="stylesheet" href="./lab.css?v=simple-nav-7">
+  <script src="./vendor/supabase.js?v=1"></script>
+  <script defer src="../shared/runtime.js"></script>
+  <script defer src="../shared/interest-forms.js"></script>
+  <script type="module" src="./app.mjs?v=simple-nav-7"></script>
+  <link rel="stylesheet" href="../shared/site-help.css?v=icon-3">
+</head>
+<body class="sthir-site interior-page lab-page">
+  <a href="#lab-main" class="skip-link" id="skip-to-lab">Skip to the exercise</a>
+  <nav id="navbar" class="reference-nav" aria-label="Main navigation">
+    <a href="../#home" class="reference-brand interactive" aria-label="Sthir home">
+      <img src="../images/sthir-mark.svg" alt="" width="48" height="60">
+      <span class="reference-brand-copy"><span class="reference-brand-title">STHIR</span><span class="reference-brand-tagline">stillness in motion</span></span>
+    </a>
+    <div class="reference-nav-links">
+      <a href="#dispositions" class="interactive" data-nav="dispositions">Dispositions</a>
+    </div>
+    <button type="button" id="account-button" class="button button-small button-secondary lab-account">Sign in</button>
+  </nav>
+  <header class="interior-hero" aria-labelledby="page-title">
+    <div class="interior-container">
+      <p class="interior-kicker">Free · 8–10 minutes · No timer</p>
+      <h1 id="page-title" class="interior-title">Discernment Lab</h1>
+      <p class="interior-description">Explore a real-life scenario, weigh your options and practise making choices you can own.</p>
+    </div>
+  </header>
+  <main id="lab-main" class="lab-main interior-container" tabindex="-1"><p role="status">Opening the Lab…</p></main>
+  <div id="save-panel" class="save-panel" role="status" aria-live="polite" hidden><span id="save-message"></span><button type="button" id="retry-save" class="text-button" hidden>Retry save</button><button type="button" id="reload-progress" class="text-button" hidden>Reload saved progress</button></div>
+  <footer id="contact" class="site-footer-home">
+    <div class="site-footer-home-inner">
+      <div>
+        <a href="../" class="reference-brand interactive" aria-label="Sthir home">
+          <img src="../images/sthir-mark.svg" alt="" width="48" height="60">
+          <span class="reference-brand-copy"><span class="reference-brand-title">STHIR</span><span class="reference-brand-tagline">stillness in motion</span></span>
+        </a>
+        <p class="site-footer-brand-copy">A mind gym for independent thinking.<br>Play it. Prototype it. Own it.</p>
+        <nav class="site-footer-nav" aria-label="Footer navigation">
+          <a href="../about/">Sthir Story</a>
+          <a href="../pathways/">Pathways</a>
+          <a href="../blog/">Sthir Journal</a>
+          <a href="../#testimonials">Testimonials</a>
+          <a href="../contact/">Contact</a>
+          <a href="../#offerings">Find Your Next Step</a>
+        </nav>
+      </div>
+      <div class="glass-card site-footer-card">
+        <h3>Stay in the loop</h3>
+        <p>Get updates on cohorts, events, and resources.</p>
+        <form class="site-footer-form">
+          <label for="site-footer-email" class="site-sr-only">Email address</label>
+          <input id="site-footer-email" type="email" name="email" placeholder="Email address" class="site-footer-input interactive" autocomplete="email" required>
+          <button type="submit" class="site-footer-submit interactive">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="site-footer-bottom"><p>© 2026 Sthir. All Rights Reserved.</p></div>
+  </footer>
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title" aria-describedby="auth-intro">
+    <button type="button" id="close-auth" class="close-button" aria-label="Close sign-in dialog">×</button>
+    <p class="eyebrow">A place to return to</p><h2 id="auth-title">Sign in to Sthir</h2>
+    <p id="auth-intro">Save your progress and come back to your results.</p>
+    <div class="auth-tabs" role="group" aria-label="Account action"><button type="button" id="choose-login" aria-pressed="true">Sign in</button><button type="button" id="choose-register" aria-pressed="false">Create account</button></div>
+    <form id="auth-form">
+      <label for="auth-email">Email address<input id="auth-email" name="email" type="email" maxlength="254" autocomplete="email" required></label>
+      <label for="auth-password">Password<input id="auth-password" name="password" type="password" maxlength="128" autocomplete="current-password" required aria-describedby="password-help"></label>
+      <p id="password-help" class="help">Use your Sthir account password.</p>
+      <label class="checkbox-label"><input id="auth-remember" name="remember" type="checkbox"> Keep me signed in for 30 days</label>
+      <button id="auth-submit" class="button" type="submit">Sign in</button>
+      <p id="auth-message" role="status" aria-live="polite"></p>
+      <a id="direct-portal" href="./" target="_blank" rel="noopener" hidden>Open the Lab in a new tab</a>
+    </form>
+  </dialog>
+  <noscript><p class="lab-main">The Lab needs JavaScript to save your answers. Please enable it and reload, or <a href="../contact/">contact Sthir</a>.</p></noscript>
+  <script defer src="../shared/site-help.js?v=stream-4"></script>
+</body>
+</html>

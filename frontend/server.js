@@ -12,6 +12,7 @@ const CONTENT_TYPES = {
   '.jpg': 'image/jpeg',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.mov': 'video/quicktime',
   '.mp4': 'video/mp4',
   '.otf': 'font/otf',

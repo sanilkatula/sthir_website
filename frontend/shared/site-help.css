@@ -1,0 +1,108 @@
+/* Sthir support messenger: fixed chrome, a scrolling conversation, and a
+   keyboard-accessible native dialog. All styles stay inside the widget. */
+.sthir-help-launcher {
+  position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 70;
+  display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 18px; background: #542078; color: #fff;
+  font: 600 14px/1 'Work Sans', system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 20px rgba(59,25,83,.22), 0 1px 3px rgba(59,25,83,.1);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.sthir-help-launcher svg { width: 23px; height: 23px; }
+.sthir-help-launcher:hover { background: #431660; box-shadow: 0 8px 24px rgba(59,25,83,.25); }
+body.lab-page .sthir-help-launcher { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.sthir-help-dialog {
+  --help-purple: #542078; --help-ink: #26212b; --help-muted: #736b79; --help-line: #eae6ee;
+  position: fixed; inset: auto 24px calc(24px + env(safe-area-inset-bottom)) auto;
+  width: min(410px, calc(100vw - 32px)); max-width: none; height: min(704px, calc(100dvh - 48px)); max-height: none;
+  margin: 0; padding: 0; overflow: hidden; border: 1px solid rgba(64,39,81,.12); border-radius: 22px;
+  background: #fff; color: var(--help-ink); box-shadow: 0 24px 80px rgba(36,20,48,.18), 0 4px 20px rgba(36,20,48,.08);
+  font: 400 14px/1.55 'Work Sans', system-ui, sans-serif; text-align: left; letter-spacing: normal;
+}
+.sthir-help-dialog[open] { display: flex; flex-direction: column; }
+.sthir-help-dialog::backdrop { background: rgba(31,22,38,.12); }
+.sthir-help-dialog *, .sthir-help-launcher { box-sizing: border-box; }
+.sthir-help-dialog [hidden] { display: none !important; }
+.sthir-help-dialog :is(button, input, textarea, h2, h3) { font-family: 'Work Sans', system-ui, sans-serif; }
+.sthir-help-dialog :is(button, input, textarea) { font-size: inherit; line-height: inherit; }
+.sthir-help-dialog :is(button, a, input, textarea, summary):focus-visible, .sthir-help-launcher:focus-visible { outline: 3px solid #c285e7; outline-offset: 3px; }
+.sthir-help-dialog :is(button,a,summary) { cursor: pointer; touch-action: manipulation; }
+.sthir-help-dialog button { transition: background-color 150ms ease, border-color 150ms ease; }
+.sthir-help-dialog a { color: var(--help-purple); text-decoration: none; }
+.sthir-help-dialog button:disabled { opacity: .48; cursor: wait; }
+.sthir-help-dialog :is(p, h2, h3) { margin: 0; }
+.sthir-help-dialog svg { display: block; flex: 0 0 auto; }
+.sthir-help-dialog .sthir-help-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--help-line); background: #fff; }
+.sthir-help-identity, .sthir-help-header-tools { display: flex; align-items: center; gap: 12px; }
+.sthir-help-brand { display: grid; place-items: center; width: 42px; height: 44px; border: 1px solid #eee8e1; border-radius: 12px; background: #faf8f4; }
+.sthir-help-brand img { display: block; width: 26px; height: 32px; object-fit: contain; }
+.sthir-help-dialog .sthir-help-identity h2 { margin: 0 0 2px; font-size: 18px; line-height: 1.2; font-weight: 600; letter-spacing: -.3px; color: var(--help-ink); }
+.sthir-help-dialog .sthir-help-identity p { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; color: var(--help-muted); }
+.sthir-help-header-tools { gap: 2px; }
+.sthir-help-header-tools button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #8a808f; }
+.sthir-help-header-tools button:hover { background: #f5f2f7; color: var(--help-purple); }
+.sthir-help-header-tools svg { width: 18px; height: 18px; }
+.sthir-help-chat { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sthir-help-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d7cfdf transparent; padding: 26px 22px 18px; background: linear-gradient(180deg, #faf8fc 0, #fff 230px); }
+.sthir-help-dialog .sthir-help-eyebrow { color: var(--help-purple); font-size: 11px; font-weight: 500; line-height: 1.5; }
+.sthir-help-dialog .sthir-help-welcome h3 { margin: 8px 0 10px; color: var(--help-ink); font-size: 28px; font-weight: 600; letter-spacing: -.9px; line-height: 1.2; }
+.sthir-help-dialog .sthir-help-welcome > p:last-child { max-width: 300px; font-size: 13px; color: var(--help-muted); line-height: 1.65; }
+.sthir-help-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 24px; }
+.sthir-help-dialog .sthir-help-actions :is(a,button) { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; padding: 15px; min-width: 0; text-align: left; border: 1px solid #e6e0ec; border-radius: 14px; background: #fff; color: var(--help-ink); box-shadow: 0 2px 3px rgba(50,30,65,.025); }
+.sthir-help-dialog .sthir-help-actions :is(a,button):hover { border-color: #c7afd9; background: #fcfaff; }
+.sthir-help-action-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #f3edf8; color: var(--help-purple); }
+.sthir-help-dialog .sthir-help-actions strong { display: block; font-size: 13px; font-weight: 600; }
+.sthir-help-dialog .sthir-help-actions small { display: block; font-size: 11px; color: var(--help-muted); margin-top: 3px; }
+.sthir-help-dialog .sthir-help-prompts > p { margin-bottom: 9px; font-size: 9px; font-weight: 600; color: #8a7e91; letter-spacing: 1.1px; }
+.sthir-help-prompts button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 48px; padding: 10px 0; border: 0; border-bottom: 1px solid var(--help-line); background: transparent; text-align: left; color: var(--help-ink); font-size: 12px; }
+.sthir-help-prompts button:hover { color: var(--help-purple); background: #fcfaff; }
+.sthir-help-prompts button svg { width: 17px; height: 17px; color: #9b87ad; }
+.sthir-help-prompts button svg:last-child { margin-left: auto; width: 15px; }
+.sthir-help-dialog.sthir-help-conversation :is(.sthir-help-welcome,.sthir-help-prompts) { display: none; }
+.sthir-help-conversation .sthir-help-scroll { padding-top: 16px; }
+.sthir-help-conversation .sthir-help-actions { margin: 0 0 22px; }
+.sthir-help-dialog.sthir-help-conversation .sthir-help-actions :is(a,button) { flex-direction: row; align-items: center; padding: 10px; gap: 8px; }
+.sthir-help-conversation .sthir-help-action-icon { width: 28px; height: 28px; flex-shrink: 0; }
+.sthir-help-dialog.sthir-help-conversation .sthir-help-actions small { display: none; }
+.sthir-help-dialog.sthir-help-conversation .sthir-help-actions strong { font-size: 12px; }
+.sthir-help-log { display: flex; flex-direction: column; gap: 16px; }
+.sthir-help-dialog .sthir-help-message { max-width: 93%; padding: 13px 15px; border: 1px solid var(--help-line); border-radius: 14px 14px 14px 4px; background: #fff; overflow-wrap: anywhere; line-height: 1.65; font-size: 13px; }
+.sthir-help-dialog .sthir-help-message--user { align-self: flex-end; max-width: 88%; color: #fff; background: var(--help-purple); border-color: var(--help-purple); border-radius: 14px 14px 4px 14px; }
+.sthir-help-message > strong { display: block; margin-bottom: 4px; font-size: 10px; font-weight: 600; color: var(--help-muted); }
+.sthir-help-message--user > strong { color: #e5d6ef; }
+.sthir-help-message span { white-space: pre-wrap; }
+.sthir-help-dialog .sthir-help-status, .sthir-help-dialog [data-help-contact-status] { margin-top: 12px; font-size: 12px; color: var(--help-muted); }
+.sthir-help-status:empty, [data-help-contact-status]:empty { display: none; }
+.sthir-help-composer { flex: 0 0 auto; padding: 14px 18px 12px; border-top: 1px solid var(--help-line); background: #fff; }
+.sthir-help-dialog [data-help-form] { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border: 1px solid #ded5e5; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px rgba(50,30,65,.03); }
+.sthir-help-dialog [data-help-form]:focus-within { border-color: #ab87c6; box-shadow: 0 0 0 3px #f5eff9; }
+.sthir-help-dialog :is(input,textarea) { display: block; width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #ded5e5; border-radius: 10px; background: #fff; color: var(--help-ink); font-size: 16px; box-shadow: none; }
+.sthir-help-dialog textarea { resize: vertical; max-height: 150px; }
+.sthir-help-dialog #sthir-help-question { min-height: 46px; max-height: 110px; padding: 6px 8px; border: 0; border-radius: 6px; outline: none; resize: none; font-size: 13px; background: transparent; }
+.sthir-help-dialog :is(input,textarea)::placeholder { color: #9a8fa1; opacity: 1; }
+.sthir-help-dialog [data-help-form] button { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 11px; background: var(--help-purple); color: #fff; }
+.sthir-help-dialog [data-help-form] button:hover { background: #42175f; }
+.sthir-help-chat-meta { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 2px 0; color: #8b8192; font-size: 9px; line-height: 1.4; }
+.sthir-help-chat-meta summary { color: #786484; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; }
+.sthir-help-chat-meta details p { position: absolute; bottom: 30px; left: 0; right: 0; padding: 14px; border: 1px solid var(--help-line); border-radius: 10px; background: #fff; color: #6f6378; box-shadow: 0 4px 20px rgba(40,20,50,.1); font-size: 11px; }
+.sthir-help-contact { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 24px 24px; background: #fcfbfd; }
+.sthir-help-dialog [data-help-back] { min-height: 40px; margin-bottom: 14px; padding: 0; border: 0; background: transparent; color: #806a90; font-size: 12px; }
+.sthir-help-dialog .sthir-help-contact h3 { font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.5px; margin: 6px 0 10px; color: var(--help-ink); }
+.sthir-help-contact > p { color: var(--help-muted); font-size: 12px; }
+.sthir-help-contact label { display: block; font-size: 12px; font-weight: 500; margin: 17px 0 6px; color: var(--help-ink); }
+.sthir-help-contact form button { display: flex; justify-content: center; align-items: center; gap: 12px; width: 100%; min-height: 46px; margin: 20px 0 12px; border: 0; border-radius: 10px; background: var(--help-purple); color: #fff; font-weight: 500; font-size: 13px; }
+.sthir-help-contact form button:hover { background: #42175f; }
+.sthir-help-dialog .sthir-help-contact-note { font-size: 10px; margin-bottom: 10px; }
+.sthir-help-contact > a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.sthir-help-links { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; gap: 12px; min-height: 40px; padding: 9px 16px; border-top: 1px solid var(--help-line); background: #faf9fb; font-size: 10px; color: #c1b5ca; }
+.sthir-help-dialog .sthir-help-links a { color: #796b83; }
+.sthir-help-dialog .sthir-help-links a:hover { color: var(--help-purple); text-decoration: underline; }
+.sthir-help-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 480px) {
+  .sthir-help-launcher { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; border-radius: 16px; }
+  .sthir-help-dialog { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); height: min(704px, calc(100dvh - 24px - env(safe-area-inset-bottom))); border-radius: 18px; }
+  .sthir-help-scroll { padding: 22px 18px 16px; }
+  .sthir-help-dialog #sthir-help-question { font-size: 16px; }
+  .sthir-help-dialog .sthir-help-header { padding: 14px 16px; }
+  .sthir-help-chat-meta { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .sthir-help-launcher, .sthir-help-dialog button { transition: none; } }

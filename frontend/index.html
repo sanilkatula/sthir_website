@@ -909,12 +909,13 @@
             opacity: 1;
         }
     </style>
-  <link href="./shared/site.css?v=next-step-2" rel="stylesheet">
-  <link href="./shared/home.css?v=audience-points-4" rel="stylesheet">
+  <link href="./shared/site.css?v=compact-header-3" rel="stylesheet">
+  <link href="./shared/home.css?v=student-identities-1" rel="stylesheet">
   <link href="./shared/hero-muscles.css?v=muscles-1" rel="stylesheet">
   <link href="./shared/hero-framework.css?v=story-spacing-16" rel="stylesheet">
   <link href="./shared/typography.css?v=punctuation-5" rel="stylesheet">
   <link href="./shared/home-transition.css?v=reflection-5" rel="stylesheet">
+  <link rel="stylesheet" href="./shared/site-help.css?v=icon-3">
 </head>
 <body class="antialiased sthir-site home-page">
 
@@ -1142,7 +1143,7 @@
             <p class="reference-hero-eyebrow">A mind gym for independent thinking</p>
             <h1 id="hero-heading"><span>See beyond the noise.</span><span>Question the obvious.</span><span>Own your choices.</span></h1>
             <p class="reference-hero-intro">For young adults (16-25 year olds) ready to discover what matters, imagine<br class="reference-desktop-break"> what’s possible, and choose paths of their own making.</p>
-            <button type="button" id="open-clarity-hero" class="reference-hero-cta interactive" data-open-clarity aria-haspopup="dialog" aria-controls="clarity-modal">Take the 30-sec Clarity Check</button>
+            <a id="open-discernment-lab" class="reference-hero-cta interactive" href="./discernment-lab/#assessment">Try the Discernment Lab</a><p class="reference-hero-assessment-note">8–10 minutes · No timer</p>
             <!-- Previous decorative hero accent, preserved for reference.
             <div class="reference-hero-accent" aria-hidden="true"><span class="reference-accent-line"></span><span class="reference-accent-dot orange"></span><span class="reference-accent-dot red"></span><span class="reference-accent-dot yellow"></span></div>
             -->
@@ -1835,6 +1836,16 @@
             -->
             <header class="home-section-heading"><h2 id="testimonials-heading" class="home-section-title">What participants say</h2><p class="home-section-intro">Experiences shared by people who have practised with Sthir.</p></header>
 
+        <!-- Student identity banner removed from display; details retained for reference.
+        <ul class="student-identities" aria-label="Student identities">
+            <li><span class="student-identity-name">Sanil Katula</span><span class="student-identity-details">University of California, Santa Barbara · 2026</span></li>
+            <li><span class="student-identity-name">Krishna Tyagi</span><span class="student-identity-details">Manipal Jaipur · 2028</span></li>
+            <li><span class="student-identity-name">Bahaar</span><span class="student-identity-details">University of California, Santa Barbara · 2026</span></li>
+            <li><span class="student-identity-name">Sana</span><span class="student-identity-details">Delhi University · 2026</span></li>
+            <li><span class="student-identity-name">Maanya</span><span class="student-identity-details">OP Jindal · 2026</span></li>
+        </ul>
+        -->
+
         <div class="marquee-container interactive" id="testimonial-wrapper">
             <!-- Set 1 -->
             <div class="marquee-content" id="testimonial-set-1">
@@ -1842,21 +1853,21 @@
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"Sthir helped me listen to what I was actually ready for. I left feeling lighter and much more trusting of my own decisions."</p>
                     <div>
                         <div class="font-display font-bold text-brand-accent1">Krishna Tyagi</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="text-brand-muted text-sm">Manipal Jaipur · 2028</div>
                     </div>
                 </div>
                 <div class="glass-card p-8 w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between">
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"What stood out was the mix of calm and challenge. I left with more honesty, a clearer next step, and a grounded sense that my next step was enough for now."</p>
                     <div>
                         <div class="font-display font-bold text-brand-accent2">Sanil Katula</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="text-brand-muted text-sm">University of California, Santa Barbara · 2026</div>
                     </div>
                 </div>
                 <div class="glass-card p-8 w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between">
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"Sthir brought structure to a searching season. By the end, I felt grounded, clear, and ready to act."</p>
                     <div>
-                        <div class="font-display font-bold text-brand-accent3">Sana Raza</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="font-display font-bold text-brand-accent3">Sana</div>
+                        <div class="text-brand-muted text-sm">Delhi University · 2026</div>
                     </div>
                 </div>
             </div>
@@ -1866,21 +1877,21 @@
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"Sthir helped me listen to what I was actually ready for. I left feeling lighter and much more trusting of my own decisions."</p>
                     <div>
                         <div class="font-display font-bold text-brand-accent1">Krishna Tyagi</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="text-brand-muted text-sm">Manipal Jaipur · 2028</div>
                     </div>
                 </div>
                 <div class="glass-card p-8 w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between">
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"What stood out was the mix of calm and challenge. I left with more honesty, a clearer next step, and a grounded sense that my next step was enough for now."</p>
                     <div>
                         <div class="font-display font-bold text-brand-accent2">Sanil Katula</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="text-brand-muted text-sm">University of California, Santa Barbara · 2026</div>
                     </div>
                 </div>
                 <div class="glass-card p-8 w-[350px] md:w-[450px] flex-shrink-0 flex flex-col justify-between">
                     <p class="text-brand-ink text-lg leading-relaxed mb-8 italic">"Sthir brought structure to a searching season. By the end, I felt grounded, clear, and ready to act."</p>
                     <div>
-                        <div class="font-display font-bold text-brand-accent3">Sana Raza</div>
-                        <div class="text-brand-muted text-sm">Student, Sthir Cohort</div>
+                        <div class="font-display font-bold text-brand-accent3">Sana</div>
+                        <div class="text-brand-muted text-sm">Delhi University · 2026</div>
                     </div>
                 </div>
             </div>
@@ -2061,7 +2072,8 @@
         <button type="button" class="story-button muscle-dialog-action" id="muscle-dialog-action"></button>
     </dialog>
 
-    <!-- MODALS -->
+    <!-- Archived 30-second Clarity Check, replaced by the Discernment Lab.
+    &lt;!-- MODALS --&gt;
     <div id="clarity-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-brand-bg/90 backdrop-blur-md opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="30-second Clarity Check">
         <div class="glass-card w-full max-w-2xl p-8 md:p-12 relative max-h-[90vh] flex flex-col overflow-y-auto custom-scrollbar">
             <button id="close-clarity" class="absolute top-6 right-6 text-brand-muted hover:text-brand-ink interactive">
@@ -2082,7 +2094,7 @@
                 <div id="quiz-anim-container" class="flex flex-col flex-grow w-full mt-4">
                     <h3 id="quiz-question" class="text-2xl md:text-3xl font-display text-brand-ink leading-tight mb-6"></h3>
                     <div id="quiz-options" class="flex flex-col gap-3 flex-grow mb-8">
-                        <!-- Options injected via JS -->
+                        &lt;!-- Options injected via JS --&gt;
                     </div>
                 </div>
             </div>
@@ -2102,16 +2114,18 @@
                 </div>
                 
                 <div id="quiz-report-content" class="text-brand-ink leading-relaxed space-y-4 mb-8 bg-brand-surface/50 p-6 md:p-8 rounded-xl border border-brand-accent1/20">
-                    <!-- Predefined report goes here -->
+                    &lt;!-- Predefined report goes here --&gt;
                 </div>
                 
                 <div class="flex flex-col sm:flex-row gap-4 mt-auto">
-                    <!-- Temporarily disabled: Sprints link. <a href="#sprints-directory" onclick="document.getElementById('close-clarity').click()" id="quiz-cta-btn" class="story-button w-full sm:w-auto text-center !px-4">Join the Next Sprint - Clarity in 48 Hours</a> -->
+                    &lt;!-- Temporarily disabled: Sprints link. <a href="#sprints-directory" onclick="document.getElementById('close-clarity').click()" id="quiz-cta-btn" class="story-button w-full sm:w-auto text-center !px-4">Join the Next Sprint - Clarity in 48 Hours</a> --&gt;
                     <button id="btn-restart-quiz" class="secondary-button w-full sm:w-auto text-center !px-4">Retake Assessment</button>
                 </div>
             </div>
         </div>
     </div>
+
+    -->
 
     <!-- Core Engine Scripts -->
     <script src="./shared/homepage-events.js"></script>
@@ -2646,241 +2660,242 @@
             });
         }
 
-        // --- 6. Custom 30-Sec Clarity Quiz Logic ---
-        const quizQuestions = [
-            {
-                type: 'choice',
-                q: "Imagine your life is a movie set right now. What’s the vibe?",
-                options: [
-                    { text: "High-speed chase with a destination I’m still defining.", value: 'C' },
-                    { text: "In the trailer, shaping the next version of the script.", value: 'A' },
-                    { text: "A supporting character ready to step into my own lead story.", value: 'C' },
-                    { text: "A beautiful indie film opening into its next great act.", value: 'B' }
-                ]
-            },
-            {
-                type: 'choice',
-                q: "When you think about your next 2 years, what hits first?",
-                options: [
-                    { text: "The Trend Pull: There’s a lot of AI/Data Science/MBA buzz, and I want to choose what truly fits me.", value: 'A' },
-                    { text: "The Legacy: My parents’ expectations matter, and I’m learning how to carry them alongside my own voice.", value: 'C' },
-                    { text: "The Spark: I have 10 tabs open in my brain, and I’m ready to turn them into one clear direction.", value: 'B' },
-                    { text: "The Starting Line: I know what I want, and I’m ready to begin with the right first step.", value: 'B' }
-                ]
-            },
-            {
-                type: 'choice',
-                q: "If your current \"Plan A\" evolved tomorrow because of AI or a market shift, how many alternative paths would genuinely excite you?",
-                options: [
-                    { text: "0 (Ready to discover some)", value: 'A' },
-                    { text: "1 (A grounded alternative)", value: 'C' },
-                    { text: "2-3 (I’ve got ideas, and I’m ready to test them)", value: 'B' },
-                    { text: "4+ (I’m a natural prototyper)", value: 'B' }
-                ]
-            },
-            {
-                type: 'text',
-                q: "What is the one thing you do where you lose track of time, and it reveals something deeply personal about who you are?"
-            }
-        ];
-
-        const archetypes = {
-            'A': {
-                diagnosis: "You’re excellent at working with structure, and now you’re ready to pair that strength with adaptability for a fast-changing world.",
-                nudge: "Your next edge is Practical Improvisation: learning how to move confidently when the script is still being written.",
-                keyword: "The Structured Explorer"
-            },
-            'B': {
-                diagnosis: "You have rich curiosity and strong imagination. Your next breakthrough comes from turning possibilities into motion.",
-                nudge: "A prototype will turn curiosity into clarity. Your answers grow stronger each time you test them in the real world.",
-                keyword: "The Curious Prototyper"
-            },
-            'C': {
-                diagnosis: "You’re already moving with momentum, and your next step is to tune more closely into your \"Inner Signal\" beneath external \"Shor\" (noise).",
-                nudge: "A Pause & Notice session can help you translate pressure into information and choose from a place of alignment.",
-                keyword: "The Emerging Signal"
-            }
-        };
-
-        let currentQuestionIndex = 0;
-        let scoreTracker = { A: 0, B: 0, C: 0 };
-        const progressColors = ['#ef4444', '#f97316', '#eab308', '#10b981'];
-
-        const modalClarity = document.getElementById('clarity-modal');
-        const containerQuiz = document.getElementById('quiz-container');
-        const containerLoading = document.getElementById('quiz-loading');
-        const containerResult = document.getElementById('quiz-result');
-        const elProgressText = document.getElementById('quiz-progress-text');
-        const elProgressLabel = document.getElementById('quiz-progress-label');
-        const elProgressFill = document.getElementById('quiz-progress-fill');
-        const elQuestion = document.getElementById('quiz-question');
-        const elOptions = document.getElementById('quiz-options');
-        const elReport = document.getElementById('quiz-report-content');
-        const elQuizCta = document.getElementById('quiz-cta-btn');
-
-        const openModal = (modal) => {
-            if(!modal) return;
-            modal.classList.remove('hidden');
-            void modal.offsetWidth; 
-            modal.classList.remove('opacity-0');
-            modal.classList.add('opacity-100');
-            document.body.style.overflow = 'hidden';
-            resetQuiz();
-        };
-
-        const closeModal = (modal) => {
-            if(!modal) return;
-            modal.classList.remove('opacity-100');
-            modal.classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        };
-
-        function renderQuestion() {
-            const qData = quizQuestions[currentQuestionIndex];
-            
-            elProgressText.innerText = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
-            const percentage = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
-            elProgressFill.style.width = `${percentage}%`;
-            elProgressFill.style.backgroundColor = progressColors[currentQuestionIndex];
-            
-            if(currentQuestionIndex === 3) {
-                elProgressLabel.innerText = "Sthir (Calm)";
-                elProgressLabel.style.color = '#10b981';
-            } else {
-                elProgressLabel.innerText = "Shor (Noise)";
-                elProgressLabel.style.color = progressColors[currentQuestionIndex];
-            }
-
-            elQuestion.innerText = qData.q;
-            elOptions.innerHTML = '';
-            
-            if (qData.type === 'choice') {
-                const labels = ['A', 'B', 'C', 'D'];
-                qData.options.forEach((opt, idx) => {
-                    const btn = document.createElement('div');
-                    btn.className = 'quiz-option interactive group flex items-center gap-4 p-4 mb-3 rounded-xl border border-brand-surfaceLight/30 bg-brand-surface/40 hover:bg-brand-surfaceLight/20 hover:border-brand-accent1 transition-all cursor-pointer hover:-translate-y-1';
-                    btn.innerHTML = `
-                        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-bg border border-brand-surfaceLight flex items-center justify-center text-xs font-bold text-brand-muted group-hover:bg-brand-accent1 group-hover:text-brand-bg group-hover:border-brand-accent1 transition-colors">${labels[idx]}</span>
-                        <span class="text-brand-ink text-sm md:text-base leading-relaxed">${opt.text}</span>
-                    `;
-                    btn.onclick = () => handleOptionClick(opt.value);
-                    elOptions.appendChild(btn);
-                });
-            } else if (qData.type === 'text') {
-                elOptions.innerHTML = `
-                    <div class="flex flex-col h-full">
-                        <textarea id="q4-text" class="w-full bg-brand-bg/80 border border-brand-surfaceLight/50 rounded-xl p-6 text-brand-ink focus:outline-none focus:border-brand-accent1 focus:ring-1 focus:ring-brand-accent1/50 mb-6 custom-scrollbar resize-none interactive flex-grow min-h-[160px] text-lg transition-all" placeholder="E.g., I love organizing local community events, mapping out fictional worlds, or deeply analyzing cinema..."></textarea>
-                        <button onclick="handleOptionClick('TEXT')" class="story-button w-full sm:w-auto self-end !px-8 !py-4 shadow-lg shadow-brand-accent2/20 hover:shadow-brand-accent2/40 text-lg transition-transform hover:-translate-y-1">Unlock My Profile ✨</button>
-                    </div>
-                `;
-            }
-            attachCursorEvents();
-        }
-
-        window.handleOptionClick = function(value) {
-            const animContainer = document.getElementById('quiz-anim-container');
-            animContainer.classList.add('fade-out');
-            
-            setTimeout(() => {
-                if(value !== 'TEXT') {
-                    scoreTracker[value]++;
-                }
-                currentQuestionIndex++;
-                if (currentQuestionIndex < quizQuestions.length) {
-                    renderQuestion();
-                    animContainer.classList.remove('fade-out');
-                } else {
-                    finishQuiz();
-                    animContainer.classList.remove('fade-out');
-                }
-            }, 300);
-        };
-
-        function finishQuiz() {
-            containerQuiz.classList.add('hidden');
-            containerLoading.classList.remove('hidden');
-            containerLoading.classList.add('flex');
-
-            let highestCat = 'A';
-            if (scoreTracker.B > scoreTracker.A) highestCat = 'B';
-            if (scoreTracker.C > scoreTracker[highestCat]) highestCat = 'C';
-            const result = archetypes[highestCat];
-
-            setTimeout(() => {
-                // Previous result copy: Our Sprints are designed specifically to clear this noise through experiential play.
-                elReport.innerHTML = `
-                    <div class="text-center mb-8 mt-2">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-surfaceLight/20 mb-4 border border-brand-accent1/30 text-brand-accent1 shadow-[0_0_30px_rgba(202,168,233,0.15)]">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        </div>
-                        <p class="text-brand-muted text-sm tracking-[0.2em] uppercase font-bold mb-2">You are navigating as</p>
-                        <h4 class="text-3xl md:text-4xl font-display text-brand-ink font-medium">${result.keyword}</h4>
-                    </div>
-                    
-                    <div class="bg-brand-bg/50 border border-brand-surfaceLight/30 rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden group hover:border-brand-accent3/40 transition-colors">
-                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-accent3 opacity-80"></div>
-                        <strong class="text-brand-accent3 uppercase text-xs tracking-[0.2em] block mb-3 flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                            Your Pattern
-                        </strong> 
-                        <p class="text-brand-muted leading-relaxed text-sm md:text-base">${result.diagnosis}</p>
-                    </div>
-                    
-                    <div class="bg-brand-accent1/10 border border-brand-accent1/30 rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden group hover:border-brand-accent1/50 transition-colors">
-                        <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-accent1 opacity-80"></div>
-                        <strong class="text-brand-accent1 uppercase text-xs tracking-[0.2em] block mb-3 flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            The Sthir Nudge
-                        </strong> 
-                        <p class="text-brand-ink font-medium leading-relaxed text-sm md:text-base">${result.nudge}</p>
-                    </div>
-
-                    <div class="text-center bg-brand-surface/40 border border-brand-surfaceLight/20 p-6 rounded-xl">
-                        <p class="text-brand-ink leading-relaxed text-sm md:text-base">
-                            Your Clarity Check shows you're navigating <strong class="text-brand-accent1">'${result.keyword}.'</strong> 
-                            At Sthir, you practise discernment through play, reflection, and real-world experiments.
-                        </p>
-                    </div>
-                `;
-                
-                if (elQuizCta) {
-                    elQuizCta.innerHTML = `Join the Next Sprint - Clarity in 48 Hours`;
-                }
-
-                containerLoading.classList.add('hidden');
-                containerLoading.classList.remove('flex');
-                containerResult.classList.remove('hidden');
-                containerResult.classList.add('flex');
-            }, 1800);
-        }
-
-        function resetQuiz() {
-            currentQuestionIndex = 0;
-            scoreTracker = { A: 0, B: 0, C: 0 };
-            
-            containerQuiz.classList.remove('hidden');
-            containerQuiz.classList.add('flex');
-            containerLoading.classList.add('hidden');
-            containerLoading.classList.remove('flex');
-            containerResult.classList.add('hidden');
-            containerResult.classList.remove('flex');
-            renderQuestion();
-        }
-
-        const clarityTriggers = document.querySelectorAll('[data-open-clarity]');
-        const btnCloseClarity = document.getElementById('close-clarity');
-        const btnRestartQuiz = document.getElementById('btn-restart-quiz');
-        
-        clarityTriggers.forEach((button) => button.addEventListener('click', () => openModal(modalClarity)));
-        if(btnCloseClarity) btnCloseClarity.addEventListener('click', () => closeModal(modalClarity));
-        if(btnRestartQuiz) btnRestartQuiz.addEventListener('click', resetQuiz);
-
+        // Previous 30-second quiz preserved as comments; the Lab now has its own route.
+//         // --- 6. Custom 30-Sec Clarity Quiz Logic ---
+//         const quizQuestions = [
+//             {
+//                 type: 'choice',
+//                 q: "Imagine your life is a movie set right now. What’s the vibe?",
+//                 options: [
+//                     { text: "High-speed chase with a destination I’m still defining.", value: 'C' },
+//                     { text: "In the trailer, shaping the next version of the script.", value: 'A' },
+//                     { text: "A supporting character ready to step into my own lead story.", value: 'C' },
+//                     { text: "A beautiful indie film opening into its next great act.", value: 'B' }
+//                 ]
+//             },
+//             {
+//                 type: 'choice',
+//                 q: "When you think about your next 2 years, what hits first?",
+//                 options: [
+//                     { text: "The Trend Pull: There’s a lot of AI/Data Science/MBA buzz, and I want to choose what truly fits me.", value: 'A' },
+//                     { text: "The Legacy: My parents’ expectations matter, and I’m learning how to carry them alongside my own voice.", value: 'C' },
+//                     { text: "The Spark: I have 10 tabs open in my brain, and I’m ready to turn them into one clear direction.", value: 'B' },
+//                     { text: "The Starting Line: I know what I want, and I’m ready to begin with the right first step.", value: 'B' }
+//                 ]
+//             },
+//             {
+//                 type: 'choice',
+//                 q: "If your current \"Plan A\" evolved tomorrow because of AI or a market shift, how many alternative paths would genuinely excite you?",
+//                 options: [
+//                     { text: "0 (Ready to discover some)", value: 'A' },
+//                     { text: "1 (A grounded alternative)", value: 'C' },
+//                     { text: "2-3 (I’ve got ideas, and I’m ready to test them)", value: 'B' },
+//                     { text: "4+ (I’m a natural prototyper)", value: 'B' }
+//                 ]
+//             },
+//             {
+//                 type: 'text',
+//                 q: "What is the one thing you do where you lose track of time, and it reveals something deeply personal about who you are?"
+//             }
+//         ];
+//
+//         const archetypes = {
+//             'A': {
+//                 diagnosis: "You’re excellent at working with structure, and now you’re ready to pair that strength with adaptability for a fast-changing world.",
+//                 nudge: "Your next edge is Practical Improvisation: learning how to move confidently when the script is still being written.",
+//                 keyword: "The Structured Explorer"
+//             },
+//             'B': {
+//                 diagnosis: "You have rich curiosity and strong imagination. Your next breakthrough comes from turning possibilities into motion.",
+//                 nudge: "A prototype will turn curiosity into clarity. Your answers grow stronger each time you test them in the real world.",
+//                 keyword: "The Curious Prototyper"
+//             },
+//             'C': {
+//                 diagnosis: "You’re already moving with momentum, and your next step is to tune more closely into your \"Inner Signal\" beneath external \"Shor\" (noise).",
+//                 nudge: "A Pause & Notice session can help you translate pressure into information and choose from a place of alignment.",
+//                 keyword: "The Emerging Signal"
+//             }
+//         };
+//
+//         let currentQuestionIndex = 0;
+//         let scoreTracker = { A: 0, B: 0, C: 0 };
+//         const progressColors = ['#ef4444', '#f97316', '#eab308', '#10b981'];
+//
+//         const modalClarity = document.getElementById('clarity-modal');
+//         const containerQuiz = document.getElementById('quiz-container');
+//         const containerLoading = document.getElementById('quiz-loading');
+//         const containerResult = document.getElementById('quiz-result');
+//         const elProgressText = document.getElementById('quiz-progress-text');
+//         const elProgressLabel = document.getElementById('quiz-progress-label');
+//         const elProgressFill = document.getElementById('quiz-progress-fill');
+//         const elQuestion = document.getElementById('quiz-question');
+//         const elOptions = document.getElementById('quiz-options');
+//         const elReport = document.getElementById('quiz-report-content');
+//         const elQuizCta = document.getElementById('quiz-cta-btn');
+//
+//         const openModal = (modal) => {
+//             if(!modal) return;
+//             modal.classList.remove('hidden');
+//             void modal.offsetWidth;
+//             modal.classList.remove('opacity-0');
+//             modal.classList.add('opacity-100');
+//             document.body.style.overflow = 'hidden';
+//             resetQuiz();
+//         };
+//
+//         const closeModal = (modal) => {
+//             if(!modal) return;
+//             modal.classList.remove('opacity-100');
+//             modal.classList.add('opacity-0');
+//             setTimeout(() => {
+//                 modal.classList.add('hidden');
+//                 document.body.style.overflow = '';
+//             }, 300);
+//         };
+//
+//         function renderQuestion() {
+//             const qData = quizQuestions[currentQuestionIndex];
+//
+//             elProgressText.innerText = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+//             const percentage = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+//             elProgressFill.style.width = `${percentage}%`;
+//             elProgressFill.style.backgroundColor = progressColors[currentQuestionIndex];
+//
+//             if(currentQuestionIndex === 3) {
+//                 elProgressLabel.innerText = "Sthir (Calm)";
+//                 elProgressLabel.style.color = '#10b981';
+//             } else {
+//                 elProgressLabel.innerText = "Shor (Noise)";
+//                 elProgressLabel.style.color = progressColors[currentQuestionIndex];
+//             }
+//
+//             elQuestion.innerText = qData.q;
+//             elOptions.innerHTML = '';
+//
+//             if (qData.type === 'choice') {
+//                 const labels = ['A', 'B', 'C', 'D'];
+//                 qData.options.forEach((opt, idx) => {
+//                     const btn = document.createElement('div');
+//                     btn.className = 'quiz-option interactive group flex items-center gap-4 p-4 mb-3 rounded-xl border border-brand-surfaceLight/30 bg-brand-surface/40 hover:bg-brand-surfaceLight/20 hover:border-brand-accent1 transition-all cursor-pointer hover:-translate-y-1';
+//                     btn.innerHTML = `
+//                         <span class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-bg border border-brand-surfaceLight flex items-center justify-center text-xs font-bold text-brand-muted group-hover:bg-brand-accent1 group-hover:text-brand-bg group-hover:border-brand-accent1 transition-colors">${labels[idx]}</span>
+//                         <span class="text-brand-ink text-sm md:text-base leading-relaxed">${opt.text}</span>
+//                     `;
+//                     btn.onclick = () => handleOptionClick(opt.value);
+//                     elOptions.appendChild(btn);
+//                 });
+//             } else if (qData.type === 'text') {
+//                 elOptions.innerHTML = `
+//                     <div class="flex flex-col h-full">
+//                         <textarea id="q4-text" class="w-full bg-brand-bg/80 border border-brand-surfaceLight/50 rounded-xl p-6 text-brand-ink focus:outline-none focus:border-brand-accent1 focus:ring-1 focus:ring-brand-accent1/50 mb-6 custom-scrollbar resize-none interactive flex-grow min-h-[160px] text-lg transition-all" placeholder="E.g., I love organizing local community events, mapping out fictional worlds, or deeply analyzing cinema..."></textarea>
+//                         <button onclick="handleOptionClick('TEXT')" class="story-button w-full sm:w-auto self-end !px-8 !py-4 shadow-lg shadow-brand-accent2/20 hover:shadow-brand-accent2/40 text-lg transition-transform hover:-translate-y-1">Unlock My Profile ✨</button>
+//                     </div>
+//                 `;
+//             }
+//             attachCursorEvents();
+//         }
+//
+//         window.handleOptionClick = function(value) {
+//             const animContainer = document.getElementById('quiz-anim-container');
+//             animContainer.classList.add('fade-out');
+//
+//             setTimeout(() => {
+//                 if(value !== 'TEXT') {
+//                     scoreTracker[value]++;
+//                 }
+//                 currentQuestionIndex++;
+//                 if (currentQuestionIndex < quizQuestions.length) {
+//                     renderQuestion();
+//                     animContainer.classList.remove('fade-out');
+//                 } else {
+//                     finishQuiz();
+//                     animContainer.classList.remove('fade-out');
+//                 }
+//             }, 300);
+//         };
+//
+//         function finishQuiz() {
+//             containerQuiz.classList.add('hidden');
+//             containerLoading.classList.remove('hidden');
+//             containerLoading.classList.add('flex');
+//
+//             let highestCat = 'A';
+//             if (scoreTracker.B > scoreTracker.A) highestCat = 'B';
+//             if (scoreTracker.C > scoreTracker[highestCat]) highestCat = 'C';
+//             const result = archetypes[highestCat];
+//
+//             setTimeout(() => {
+//                 // Previous result copy: Our Sprints are designed specifically to clear this noise through experiential play.
+//                 elReport.innerHTML = `
+//                     <div class="text-center mb-8 mt-2">
+//                         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-surfaceLight/20 mb-4 border border-brand-accent1/30 text-brand-accent1 shadow-[0_0_30px_rgba(202,168,233,0.15)]">
+//                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+//                         </div>
+//                         <p class="text-brand-muted text-sm tracking-[0.2em] uppercase font-bold mb-2">You are navigating as</p>
+//                         <h4 class="text-3xl md:text-4xl font-display text-brand-ink font-medium">${result.keyword}</h4>
+//                     </div>
+//
+//                     <div class="bg-brand-bg/50 border border-brand-surfaceLight/30 rounded-2xl p-6 md:p-8 mb-6 relative overflow-hidden group hover:border-brand-accent3/40 transition-colors">
+//                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-accent3 opacity-80"></div>
+//                         <strong class="text-brand-accent3 uppercase text-xs tracking-[0.2em] block mb-3 flex items-center gap-2">
+//                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+//                             Your Pattern
+//                         </strong>
+//                         <p class="text-brand-muted leading-relaxed text-sm md:text-base">${result.diagnosis}</p>
+//                     </div>
+//
+//                     <div class="bg-brand-accent1/10 border border-brand-accent1/30 rounded-2xl p-6 md:p-8 mb-8 relative overflow-hidden group hover:border-brand-accent1/50 transition-colors">
+//                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-accent1 opacity-80"></div>
+//                         <strong class="text-brand-accent1 uppercase text-xs tracking-[0.2em] block mb-3 flex items-center gap-2">
+//                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+//                             The Sthir Nudge
+//                         </strong>
+//                         <p class="text-brand-ink font-medium leading-relaxed text-sm md:text-base">${result.nudge}</p>
+//                     </div>
+//
+//                     <div class="text-center bg-brand-surface/40 border border-brand-surfaceLight/20 p-6 rounded-xl">
+//                         <p class="text-brand-ink leading-relaxed text-sm md:text-base">
+//                             Your Clarity Check shows you're navigating <strong class="text-brand-accent1">'${result.keyword}.'</strong>
+//                             At Sthir, you practise discernment through play, reflection, and real-world experiments.
+//                         </p>
+//                     </div>
+//                 `;
+//
+//                 if (elQuizCta) {
+//                     elQuizCta.innerHTML = `Join the Next Sprint - Clarity in 48 Hours`;
+//                 }
+//
+//                 containerLoading.classList.add('hidden');
+//                 containerLoading.classList.remove('flex');
+//                 containerResult.classList.remove('hidden');
+//                 containerResult.classList.add('flex');
+//             }, 1800);
+//         }
+//
+//         function resetQuiz() {
+//             currentQuestionIndex = 0;
+//             scoreTracker = { A: 0, B: 0, C: 0 };
+//
+//             containerQuiz.classList.remove('hidden');
+//             containerQuiz.classList.add('flex');
+//             containerLoading.classList.add('hidden');
+//             containerLoading.classList.remove('flex');
+//             containerResult.classList.add('hidden');
+//             containerResult.classList.remove('flex');
+//             renderQuestion();
+//         }
+//
+//         const clarityTriggers = document.querySelectorAll('[data-open-clarity]');
+//         const btnCloseClarity = document.getElementById('close-clarity');
+//         const btnRestartQuiz = document.getElementById('btn-restart-quiz');
+//
+//         clarityTriggers.forEach((button) => button.addEventListener('click', () => openModal(modalClarity)));
+//         if(btnCloseClarity) btnCloseClarity.addEventListener('click', () => closeModal(modalClarity));
+//         if(btnRestartQuiz) btnRestartQuiz.addEventListener('click', resetQuiz);
+//
     </script>
     <script src="./shared/ai-tools.js"></script>
-    <script src="./shared/hero-muscles.js"></script>
+    <script src="./shared/hero-muscles.js?v=discernment-lab-1"></script>
     <!-- Previous moving-marker animation, preserved for reference.
     <script src="./shared/hero-framework-motion.js?v=journey-1"></script>
     -->
@@ -2888,5 +2903,6 @@
     <script src="./shared/hero-framework-blend.js?v=blend-2"></script>
     -->
     <script src="./shared/hero-framework-solar.js?v=gentle-scroll-17"></script>
+  <script defer src="./shared/site-help.js?v=stream-4"></script>
 </body>
 </html>

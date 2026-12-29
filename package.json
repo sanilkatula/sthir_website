@@ -6,13 +6,18 @@
     "backend"
   ],
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
     "dev:frontend": "npm --workspace frontend run dev",
     "start:frontend": "npm --workspace frontend run start",
     "dev:backend": "npm --workspace backend run dev",
-    "start:backend": "npm --workspace backend run start"
+    "start:backend": "npm --workspace backend run start",
+    "build:lab": "node lab/build.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "jsdom": "^26.1.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
   }
 }

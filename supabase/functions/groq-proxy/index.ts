@@ -1,3 +1,17 @@
+import {createClient} from 'jsr:@supabase/supabase-js@2';
+import {createSiteHelpService} from '../_shared/site-help/service.mjs';
+// Uses the existing server-side Groq secret; no key is sent to the browser.
+const helpService=createSiteHelpService({
+  apiKey:Deno.env.get('GROQ_API_KEY')?.trim()||'',
+  model:Deno.env.get('GROQ_MODEL')?.trim()||'openai/gpt-oss-120b',
+  async takeAttempt(bucket: string){
+    const admin=createClient(Deno.env.get('SUPABASE_URL')||'',Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')||'',{auth:{persistSession:false,autoRefreshToken:false}});
+    const {data,error}=await admin.rpc('site_help_take_attempt',{p_bucket:bucket});
+    if(error)throw new Error('Rate limit unavailable');
+    return data===true;
+  }
+});
+
 const corsHeaderValues = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
@@ -31,75 +45,28 @@ Deno.serve(async (request: Request) => {
   }
 
   try {
-    const payload = await request.json().catch(() => ({}));
-    const userPrompt = String(payload?.userPrompt ?? payload?.prompt ?? '').trim();
-    const systemInstruction = String(payload?.systemInstruction ?? '').trim();
-    const chosenModel = String(
-      payload?.model ?? Deno.env.get('GROQ_MODEL') ?? 'llama-3.1-8b-instant'
-    ).trim();
-    const groqApiKey = Deno.env.get('GROQ_API_KEY') ?? '';
-
-    if (!userPrompt) {
-      return jsonResponse(request, { error: 'Missing userPrompt.' }, 400);
-    }
-
-    if (!groqApiKey) {
-      return jsonResponse(request, { error: 'Missing GROQ_API_KEY secret.' }, 500);
-    }
-
-    const messages = [];
-
-    if (systemInstruction) {
-      messages.push({
-        role: 'system',
-        content: systemInstruction
-      });
-    }
-
-    messages.push({
-      role: 'user',
-      content: userPrompt
-    });
-
+    const reader=request.body?.getReader();
+    const chunks: Uint8Array[]=[];let size=0;
+    if(reader)while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>64000){await reader.cancel();return jsonResponse(request,{error:'Request is too large.'},413);}chunks.push(value);}
+    const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}
+    let payload;try{payload=JSON.parse(new TextDecoder().decode(bytes));}catch{return jsonResponse(request,{error:'Use a valid JSON object.'},400);}
+    if(payload?.mode==='site-help')return helpService(request,payload);
+    // Preserve the deployed reflection tools' existing request contract and settings.
+    const userPrompt = typeof payload?.userPrompt === 'string' ? payload.userPrompt.trim() : '';
+    const systemInstruction = typeof payload?.systemInstruction === 'string' ? payload.systemInstruction.trim() : '';
+    const chosenModel = Deno.env.get('GROQ_MODEL')?.trim() || 'llama-3.1-8b-instant';
+    const groqApiKey = Deno.env.get('GROQ_API_KEY')?.trim();
+    if (!groqApiKey) return jsonResponse(request, {error:'Missing GROQ_API_KEY secret in Supabase Edge Functions.'}, 500);
+    if (!userPrompt || !systemInstruction) return jsonResponse(request, {error:'Both userPrompt and systemInstruction are required.'}, 400);
     const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${groqApiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: chosenModel,
-        temperature: 0.2,
-        messages
-      })
+      method:'POST',
+      headers:{Authorization:`Bearer ${groqApiKey}`,'Content-Type':'application/json'},
+      body:JSON.stringify({model:chosenModel,messages:[{role:'system',content:systemInstruction},{role:'user',content:userPrompt}],max_completion_tokens:1024,stream:false,temperature:1,top_p:1})
     });
-
     const data = await response.json().catch(() => null);
-
-    if (!response.ok) {
-      return jsonResponse(
-        request,
-        {
-          error: 'Groq request failed.',
-          details: data
-        },
-        response.status
-      );
-    }
-
-    const content =
-      data?.choices?.[0]?.message?.content ??
-      data?.choices?.[0]?.text ??
-      '';
-
-    return jsonResponse(request, {
-      content,
-      raw: data
-    });
-  } catch (error) {
-    return jsonResponse(request, {
-      error: 'Unexpected error.',
-      details: error instanceof Error ? error.message : String(error)
-    }, 500);
+    if (!response.ok) return jsonResponse(request, {error:data?.error?.message || 'Groq request failed.'}, response.status);
+    return jsonResponse(request, {content:data?.choices?.[0]?.message?.content || 'Here is a reflection prompt for you.'});
+  } catch {
+    return jsonResponse(request, {error:'Unable to reach Groq right now. Please try again.'}, 502);
   }
 });

@@ -8,11 +8,13 @@ html { scrollbar-gutter: stable; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.25rem;
   width: 100%;
-  padding: 0.875rem max(7.2vw, calc((100vw - 1280px) / 2)) !important;
+  min-height: 64px;
+  padding: 0.65rem max(7.2vw, calc((100vw - 1280px) / 2)) !important;
   border: 0;
-  background: rgba(253, 253, 251, 0.82);
+  border-bottom: 1px solid var(--site-border, rgba(84,32,120,.12));
+  background: rgba(253, 253, 251, 0.97);
   box-shadow: none;
   backdrop-filter: blur(8px);
 }
@@ -60,13 +62,19 @@ html { scrollbar-gutter: stable; }
   letter-spacing: 0.04em;
 }
 
+/* Compact navigation branding; footer branding keeps its original size. */
+#navbar.reference-nav .reference-brand { gap: 0.6rem; }
+#navbar.reference-nav .reference-brand > img { width: 34px; height: 42px; }
+#navbar.reference-nav .reference-brand-title { font-size: 1.5rem; }
+#navbar.reference-nav .reference-brand-tagline { font-size: 0.72rem; }
+
 .reference-nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
   margin-left: auto;
   color: #4b4b4b;
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -96,6 +104,14 @@ html { scrollbar-gutter: stable; }
 .reference-nav-cta:hover, .reference-mobile-cta:hover {
   background: #f3edf6;
   transform: translateY(-1px);
+}
+
+/* The top pill fits the header; mobile-menu actions retain their tap size. */
+#navbar.reference-nav > .reference-nav-cta {
+  min-height: 42px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
 .reference-hero {
@@ -232,7 +248,7 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 1023px) {
   #navbar.reference-nav {
     gap: 1rem;
-    padding: 0.875rem 5vw !important;
+    padding: 0.65rem 5vw !important;
   }
   .reference-nav-links {
     display: none;
@@ -260,8 +276,11 @@ html { scrollbar-gutter: stable; }
 
 @media (max-width: 640px) {
   #navbar.reference-nav {
-    padding: 0.625rem 1.25rem !important;
+    padding: 0.55rem 1rem !important;
   }
+  #navbar.reference-nav .reference-brand > img { width: 30px; height: 38px; }
+  #navbar.reference-nav .reference-brand-title { font-size: 1.25rem; }
+  #navbar.reference-nav .reference-brand-tagline { font-size: 0.625rem; }
   .reference-brand {
     gap: 0.65rem;
   }

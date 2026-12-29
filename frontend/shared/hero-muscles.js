@@ -20,7 +20,7 @@
       tagline: 'See what is actually there.',
       description: 'Pause, separate what you know from what you assume, and notice what matters to you.',
       prompt: 'What do I know for sure, and what am I filling in?',
-      action: 'Take the 30-sec Clarity Check'
+      action: 'Try the Discernment Lab'
     },
     courage: {
       title: 'Courage',
@@ -77,12 +77,10 @@
   actionButton.addEventListener('click', function() {
     if (!dialog.open) return;
     var selected = activeMuscle;
-    // Run the next step after close has restored scrolling, so opening the
-    // clarity assessment can apply its own scroll lock without a race.
+    // Restore scrolling before navigating or focusing the next section.
     nextAction = function() {
       if (selected === 'clarity') {
-        document.getElementById('open-clarity-hero').click();
-        document.getElementById('close-clarity').focus({ preventScroll: true });
+        window.location.assign('./discernment-lab/#assessment');
       } else if (selected === 'courage') {
         window.location.assign('./pathways/');
       } else if (selected === 'choice') {

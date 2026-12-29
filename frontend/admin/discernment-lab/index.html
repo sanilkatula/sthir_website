@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discernment Lab Analytics - Sthir Admin</title>
+
+  <link href="../../blog/blog.css" rel="stylesheet" />
+  <link href="../admin.css" rel="stylesheet" />
+  <link href="./analytics.css?v=1" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="../../shared/site.css?v=compact-header-3" rel="stylesheet">
+  <link href="../../shared/typography.css?v=punctuation-5" rel="stylesheet">
+</head>
+<body class="blog admin-page sthir-site lab-analytics-page">
+  <div class="progress-bar" id="progress-bar"></div>
+  <div class="noise"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+
+
+  <nav id="navbar" class="reference-nav" aria-label="Admin navigation">
+    <a href="../../#home" class="reference-brand interactive" aria-label="Sthir home">
+      <img src="../../images/sthir-mark.svg" alt="" width="48" height="60">
+      <span class="reference-brand-copy"><span class="reference-brand-title">STHIR</span><span class="reference-brand-tagline">stillness in motion</span></span>
+    </a>
+    <div class="reference-nav-links">
+      <a href="../" class="interactive">Admin Home</a>
+      <a href="../events/" class="interactive">Events</a>
+      <a href="../interests/" class="interactive">Interests</a>
+      <a href="../users/" class="interactive">Users</a>
+      <a href="./" class="interactive" aria-current="page">Lab Analytics</a>
+    </div>
+    <a href="../../" class="reference-nav-cta interactive">Back to site</a>
+    <button id="site-nav-toggle" class="nav-toggle interactive" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-links">
+      <a href="../" class="interactive">Admin Home</a>
+      <a href="../events/" class="interactive">Events</a>
+      <a href="../interests/" class="interactive">Interests</a>
+      <a href="../users/" class="interactive">Users</a>
+      <a href="./" class="interactive" aria-current="page">Lab Analytics</a>
+      </div>
+      <a href="../../" class="reference-mobile-cta interactive">Back to site</a>
+    </div>
+  </nav>
+
+  <section class="hero-shell"><div class="hero-inner"><span class="hero-badge">Private Workspace</span><h1 class="hero-title"><span class="hero-title-accent">Discernment Lab</span></h1></div></section>
+  <main class="wrap admin-main">
+    <div class="admin-panel-head"><div><p class="section-kicker">Analytics &amp; responses</p><h2>See how participants practise</h2><p id="session-email">Checking admin access…</p></div><div class="admin-toolbar"><button class="btn" id="refresh-page" type="button">Refresh</button><button class="btn" id="sign-out" type="button">Sign out</button></div></div>
+    <p id="page-note" class="admin-note" role="status">Loading analytics…</p>
+    <div id="analytics-content" hidden>
+      <section aria-label="Overall participation" class="admin-stat-grid" id="lab-stats"></section>
+      <p class="lab-analytics-help">Totals cover all saved attempts. Completion rate counts participants who have completed at least one attempt, including retakes. Visitors who haven’t saved an attempt are not counted.</p>
+      <section class="admin-panel"><h2>Score patterns</h2><p>Average scores across completed attempts, including retakes. These describe choices in a simulation, not a person’s ability or real-world follow-through.</p><div class="lab-score-grid" id="lab-scores"></div></section>
+      <section class="admin-panel"><h2>Cases explored</h2><div id="lab-cases" class="lab-case-grid"></div></section>
+      <section class="admin-panel" aria-labelledby="responses-title">
+        <h2 id="responses-title">Saved responses</h2>
+        <form id="lab-filters" class="admin-filter-bar">
+          <label class="admin-field admin-filter-field--wide"><span>Search email or case</span><input type="search" id="search-input" maxlength="254" placeholder="Search saved responses"></label>
+          <label class="admin-field"><span>Status</span><select id="status-filter"><option value="all">All attempts</option><option value="completed">Completed</option><option value="in-progress">In progress</option></select></label>
+          <button type="submit" class="btn">Apply filters</button>
+        </form>
+        <div class="admin-table-wrap"><table class="admin-table"><caption class="site-sr-only">Saved Discernment Lab attempts</caption><thead><tr><th scope="col">Participant</th><th scope="col">Case</th><th scope="col">Status</th><th scope="col">Choice / 11</th><th scope="col">Action / 6</th><th scope="col">Completed / last saved</th><th scope="col">Response</th></tr></thead><tbody id="lab-responses"></tbody></table></div>
+        <div class="admin-toolbar lab-pagination"><button type="button" class="btn" id="previous-page">Previous</button><span id="page-range" role="status"></span><button type="button" class="btn" id="next-page">Next</button></div>
+      </section>
+      <section class="admin-panel" id="response-detail" hidden aria-labelledby="response-title"></section>
+    </div>
+  </main>
+  <footer id="contact" class="site-footer-home">
+    <div class="site-footer-home-inner">
+      <div>
+        <a href="../../" class="reference-brand interactive" aria-label="Sthir home">
+      <img src="../../images/sthir-mark.svg" alt="" width="48" height="60">
+      <span class="reference-brand-copy"><span class="reference-brand-title">STHIR</span><span class="reference-brand-tagline">stillness in motion</span></span>
+    </a>
+        <p class="site-footer-brand-copy">A mind gym for independent thinking.<br>Play it. Prototype it. Own it.</p>
+        <nav class="site-footer-nav" aria-label="Footer navigation">
+          <a href="../../about/">Sthir Story</a>
+          <a href="../../pathways/">Pathways</a>
+          <a href="../../blog/">Sthir Journal</a>
+          <a href="../../#testimonials">Testimonials</a>
+          <a href="../../contact/">Contact</a>
+          <a href="../../#offerings">Find Your Next Step</a>
+        </nav>
+      </div>
+      <div class="glass-card site-footer-card">
+        <h3>Stay in the loop</h3>
+        <p>Get updates on cohorts, events, and resources.</p>
+        <form class="site-footer-form" onsubmit="event.preventDefault();">
+          <label for="site-footer-email" class="site-sr-only">Email address</label>
+          <input id="site-footer-email" type="email" name="email" placeholder="Email address" class="site-footer-input interactive" autocomplete="email" required>
+          <button type="submit" class="site-footer-submit interactive">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="site-footer-bottom"><p>© 2026 Sthir. All Rights Reserved.</p></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../../shared/runtime.js"></script>
+  <script src="../../shared/interest-forms.js"></script>
+  <script src="../admin.js?v=lab-analytics-1"></script>
+  <script src="./analytics.js?v=1"></script>
+</body>
+</html>

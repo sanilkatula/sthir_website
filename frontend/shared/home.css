@@ -187,6 +187,37 @@ body.home-page .home-card-title {
   margin-right: auto;
 }
 
+.home-page .student-identities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1.25rem 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto 1.5rem;
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--site-border, rgba(84, 32, 120, 0.12));
+  list-style: none;
+}
+
+.home-page .student-identities li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.home-page .student-identity-name {
+  color: var(--site-purple, #542078);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.home-page .student-identity-details {
+  color: var(--muted, #66616c);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
 .home-page .reference-hero-cta {
   max-width: 100%;
   line-height: 1.5;
@@ -253,3 +284,5 @@ body.home-page .home-audience-link { margin-top: auto; color: var(--site-purple)
 .home-page .home-audience-points li + li { margin-top: 0.5rem; }
 .home-page .home-audience-points li::marker { color: var(--site-purple); }
 .home-page .home-audience--institutions .home-audience-points li::marker { color: var(--site-orange); }
+
+.home-page .reference-hero-assessment-note{margin:.7rem 0 0;color:var(--muted);font-size:.85rem}

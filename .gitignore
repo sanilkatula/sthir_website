@@ -5,3 +5,12 @@ frontend/dist
 .env.*
 !.env.example
 .DS_Store
+
+# Generated local Supabase SDK asset for the Lab
+frontend/discernment-lab/vendor/
+
+# Local Supabase CLI connection/cache metadata
+supabase/.temp/
+
+# Keep reviewed database migrations despite user-level SQL ignore rules.
+!supabase/migrations/*.sql

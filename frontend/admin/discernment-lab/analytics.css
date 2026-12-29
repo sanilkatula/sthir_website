@@ -1,0 +1,14 @@
+.lab-analytics-page [hidden] { display: none !important; }
+.lab-analytics-page .lab-analytics-help { margin: 1rem 0 2rem; color: var(--muted); }
+.lab-score-grid, .lab-case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+.lab-score-grid article, .lab-case-grid article { padding: 1.25rem; border: 1px solid var(--site-border); border-radius: 14px; }
+.lab-score-grid h3, .lab-case-grid h3 { font-size: 1rem; margin: 0 0 .75rem; }
+.lab-score-grid progress { display: block; width: 100%; height: .6rem; margin-top: .75rem; accent-color: var(--site-purple); }
+.lab-pagination { justify-content: space-between; margin-top: 1.5rem; }
+.lab-analytics-page .admin-table td { overflow-wrap: anywhere; }
+#response-detail { scroll-margin-top: 90px; }
+.lab-response-section { padding: 1.5rem 0; border-top: 1px solid var(--site-border); }
+.lab-response-section dl { margin: 0; }
+.lab-response-section dt { font-weight: 600; margin-top: 1rem; }
+.lab-response-section dd { margin: .35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 800px) { .lab-score-grid, .lab-case-grid { grid-template-columns: 1fr; } }
